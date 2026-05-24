@@ -8,14 +8,40 @@ import {
   FaPlusCircle,
   FaStar,
   FaEnvelope,
+  FaSignOutAlt,
 } from "react-icons/fa";
 
 import {
   NavLink,
+  useNavigate,
 } from "react-router-dom";
+
+import toast from "react-hot-toast";
 
 const Sidebar = () => {
 
+  const navigate =
+    useNavigate();
+
+  // =========================
+  // Logout
+  // =========================
+  const handleLogout = () => {
+
+    localStorage.removeItem(
+      "token"
+    );
+
+    toast.success(
+      "Logout Successful"
+    );
+
+    navigate("/");
+  };
+
+  // =========================
+  // Sidebar Links
+  // =========================
   const links = [
     {
       name: "Dashboard",
@@ -49,55 +75,73 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="w-[260px] fixed top-0 left-0 h-screen bg-[#111827] border-r border-white/10 p-6">
+    <div className="w-[260px] fixed top-0 left-0 h-screen bg-[#111827] border-r border-white/10 p-6 flex flex-col justify-between">
 
-      {/* Logo */}
-      <div className="mb-12">
+      {/* Top */}
+      <div>
 
-        <h2 className="text-3xl font-bold text-white">
+        {/* Logo */}
+        <div className="mb-12">
 
-          Titanium
-          <span className="text-[#D4AF37]">
-            Safe
-          </span>
+          <h2 className="text-3xl font-bold text-white">
 
-        </h2>
+            Titanium
+            <span className="text-[#D4AF37]">
+              Safe
+            </span>
 
-      </div>
+          </h2>
 
-      {/* Links */}
-      <div className="flex flex-col gap-4">
+        </div>
 
-        {links.map((item, index) => (
+        {/* Links */}
+        <div className="flex flex-col gap-4">
 
-          <NavLink
-            key={index}
-            to={item.path}
+          {links.map((item, index) => (
 
-            end={item.path === "/dashboard"}
+            <NavLink
+              key={index}
+              to={item.path}
 
-            className={({ isActive }) =>
-              `flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 font-medium
+              end={item.path === "/dashboard"}
+
+              className={({ isActive }) =>
+                `flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 font-medium
               
-              ${isActive
-                ? "bg-[#D4AF37] text-[#0F172A] shadow-lg"
-                : "text-white hover:bg-white/10"
-              }`
-            }
-          >
+                ${isActive
+                  ? "bg-[#D4AF37] text-[#0F172A] shadow-lg"
+                  : "text-white hover:bg-white/10"
+                }`
+              }
+            >
 
-            <span className="text-xl">
-              {item.icon}
-            </span>
+              <span className="text-xl">
+                {item.icon}
+              </span>
 
-            <span>
-              {item.name}
-            </span>
+              <span>
+                {item.name}
+              </span>
 
-          </NavLink>
-        ))}
+            </NavLink>
+          ))}
+
+        </div>
 
       </div>
+
+      {/* Logout */}
+      <button
+        onClick={handleLogout}
+
+        className="flex items-center gap-4 px-5 py-4 rounded-2xl text-red-400 hover:bg-red-500/10 transition-all duration-300 font-medium"
+      >
+
+        <FaSignOutAlt className="text-xl" />
+
+        Logout
+
+      </button>
 
     </div>
   );

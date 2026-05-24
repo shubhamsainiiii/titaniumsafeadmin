@@ -67,11 +67,17 @@ const AppRoutes = () => {
 
             </Route>
 
+            <Route
+                path="/dashboard/edit-product/:id"
+                element={<EditProduct />}
+            />
+
             {/* Not Found */}
             <Route
                 path="*"
                 element={<NotFound />}
             />
+
 
         </Routes>
     );
